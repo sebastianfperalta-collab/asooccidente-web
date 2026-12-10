@@ -1,0 +1,127 @@
+/* Sistema de diseño: muestras de la página de documentación. */
+@layer components {
+  .ds-swatches {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+  }
+
+  .ds-sw {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  .ds-sw__color {
+    height: 4.5rem;
+    margin-bottom: var(--space-2);
+    border: 1px solid rgb(32 24 21 / 10%);
+    border-radius: var(--radius-sm);
+  }
+
+  .ds-sw span:not(.ds-sw__color) {
+    color: var(--color-muted);
+  }
+
+  .ds-t3 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+  }
+
+  .ds-t2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+  }
+
+  .ds-t1 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+
+  .ds-body-l {
+    font-size: var(--text-lg);
+  }
+
+  .ds-spaces,
+  .ds-shapes {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-spaces li,
+  .ds-shapes li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .ds-space {
+    display: block;
+    height: 0.75rem;
+    background: var(--color-primary);
+    border-radius: 2px;
+  }
+
+  .ds-shape {
+    display: block;
+    flex: none;
+    width: 3rem;
+    height: 2.25rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+  }
+
+  .ds-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    margin-block: var(--space-3);
+  }
+
+  .ds-go {
+    position: static;
+  }
+
+  .ds-icons {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  }
+
+  .ds-icon {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    padding: var(--space-4) var(--space-2);
+    font-size: 0.7rem;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    transition:
+      color 0.25s,
+      transform 0.25s;
+  }
+
+  .ds-icon .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-primary);
+  }
+
+  .ds-icon:hover {
+    transform: translateY(-4px);
+  }
+}

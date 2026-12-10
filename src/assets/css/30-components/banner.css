@@ -1,0 +1,173 @@
+/*
+ * Banner de afiliación: foto, velo naranja en diagonal, beneficios y formulario flotante.
+ */
+@layer components {
+  .cta-banner {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-7) var(--space-5);
+    overflow: hidden;
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-radius: calc(var(--radius-md) * 1.5);
+    box-shadow: var(--shadow-pop);
+    isolation: isolate;
+  }
+
+  .cta-banner__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      115deg,
+      rgb(229 90 36 / 97%) 35%,
+      rgb(180 59 10 / 88%) 58%,
+      rgb(32 24 21 / 55%)
+    );
+  }
+
+  /* Trama de puntos y engranaje de marca como marca de agua */
+  .cta-banner::after {
+    content: '';
+    position: absolute;
+    inset-block-end: -1.5rem;
+    inset-inline-start: 38%;
+    z-index: -1;
+    width: 9rem;
+    height: 9rem;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(255 255 255 / 55%) 1.6px, transparent 2px);
+    background-size: 0.9rem 0.9rem;
+  }
+
+  .cta-banner__texto {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+
+  .cta-banner h2 {
+    max-width: 18ch;
+    font-size: var(--text-2xl);
+    color: var(--color-paper);
+  }
+
+  .cta-banner__texto > p:not(.eyebrow) {
+    max-width: 42ch;
+    color: rgb(255 255 255 / 92%);
+  }
+
+  .cta-banner__lista {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .cta-banner__lista li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    font-weight: 700;
+  }
+
+  .cta-banner__lista .icon {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.3rem;
+    color: var(--color-primary-strong);
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  .cta-banner__cifras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    padding: var(--space-4) 0 0;
+    margin: 0;
+    border-top: 1px solid rgb(255 255 255 / 35%);
+  }
+
+  .cta-banner__cifras div {
+    display: grid;
+  }
+
+  .cta-banner__cifras dt {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1;
+  }
+
+  .cta-banner__cifras dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: rgb(255 255 255 / 85%);
+  }
+
+  /* Tarjeta de formulario flotante */
+  .cta-banner__form {
+    display: grid;
+    gap: var(--space-3);
+    align-content: center;
+    padding: var(--space-5);
+    color: var(--color-ink);
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 24px 48px rgb(32 24 21 / 35%);
+  }
+
+  .cta-banner__form-titulo {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+  }
+
+  .cta-banner__form .button {
+    justify-content: center;
+  }
+
+  .cta-banner__nota {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  /* Variante sin formulario: texto a la izquierda y botón a la derecha */
+  .cta-banner .cta-banner__boton {
+    justify-self: start;
+    color: var(--color-primary-strong);
+    background: #fff;
+    border-color: #fff;
+  }
+
+  .cta-banner .cta-banner__boton:hover {
+    color: #fff;
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  @media (width >= 64rem) {
+    .cta-banner--simple {
+      grid-template-columns: 1fr auto;
+    }
+
+    .cta-banner {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-8);
+      align-items: center;
+      padding: var(--space-8) var(--space-7);
+    }
+  }
+}

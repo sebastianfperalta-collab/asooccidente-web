@@ -1,0 +1,506 @@
+@layer components {
+  /* ---------- Hero del portal + acceso ---------- */
+  .portal-hero {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-paper);
+    background:
+      radial-gradient(48rem 28rem at 90% 0%, rgb(229 90 36 / 35%), transparent 65%),
+      radial-gradient(30rem 20rem at 0% 100%, rgb(229 90 36 / 16%), transparent 70%),
+      var(--color-ink);
+  }
+
+  .portal-hero__inner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+    padding-block: var(--space-8);
+  }
+
+  .portal-hero__content {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 38rem;
+  }
+
+  .portal-hero__lead {
+    font-size: var(--text-lg);
+    color: rgb(255 255 255 / 85%);
+  }
+
+  .portal-hero__points {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .portal-hero__points li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .portal-hero__points .icon {
+    color: var(--color-primary);
+  }
+
+  .login-card {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .login-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .login-card__note,
+  .login-card__reentry {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .login-card__reentry a {
+    font-weight: 700;
+    color: var(--color-primary-strong);
+  }
+
+  .form__error {
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+    color: #7a1d00;
+    background: #fde7de;
+    border-radius: var(--radius-sm);
+  }
+
+  .form__ok {
+    font-weight: 700;
+    color: #1d6b35;
+  }
+
+  .form__fieldset {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  @media (width >= 60rem) {
+    .portal-hero__inner {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  /* ---------- Cabecera y navegación del panel ---------- */
+  .portal-top {
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-bottom: 4px solid var(--color-primary);
+  }
+
+  .portal-top__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-6);
+  }
+
+  .portal-top__title {
+    font-size: var(--text-2xl);
+  }
+
+  .portal-top__meta {
+    color: rgb(255 255 255 / 75%);
+  }
+
+  .button--ghost-light {
+    color: var(--color-paper);
+    background: transparent;
+    border: 2px solid rgb(255 255 255 / 55%);
+  }
+
+  .button--ghost-light:hover {
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  .portal-nav-wrap {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    padding-block: var(--space-3);
+    background: rgb(255 255 255 / 92%);
+    backdrop-filter: blur(8px);
+  }
+
+  .portal-nav {
+    display: flex;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+    overflow-x: auto;
+  }
+
+  .portal-nav a {
+    flex: none;
+    padding: var(--space-2) var(--space-4);
+    font-weight: 700;
+    color: var(--color-ink);
+    text-decoration: none;
+    background: var(--color-warm);
+    border-radius: var(--radius-pill);
+  }
+
+  .portal-nav a:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .section--tight {
+    padding-block: var(--space-6);
+    scroll-margin-top: var(--space-8);
+  }
+
+  .container--narrow {
+    max-width: 46rem;
+  }
+
+  .grid--top {
+    align-items: start;
+  }
+
+  /* ---------- Resumen ---------- */
+  .kpis {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .kpi {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .kpi__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-primary-strong);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-sm);
+  }
+
+  .kpi__value {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+  }
+
+  .kpi__label {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  /* ---------- Lisecop: licitaciones ---------- */
+  .lisecop-tools {
+    display: grid;
+    gap: var(--space-4);
+    align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  .switch {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: 700;
+  }
+
+  .switch input,
+  .check input,
+  .segmented input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-primary);
+  }
+
+  .chip .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .tenders {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .tender {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-inline-start: 5px solid var(--color-primary);
+    border-radius: var(--radius-md);
+  }
+
+  .tender:hover {
+    box-shadow: var(--shadow-card);
+  }
+
+  .tender__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tender__ind {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .tender__title {
+    font-size: var(--text-lg);
+    line-height: 1.25;
+  }
+
+  .tender__entity {
+    color: var(--color-muted);
+  }
+
+  .tender__facts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tender__facts dt {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .tender__facts dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .tender__link {
+    display: inline-flex;
+    justify-self: start;
+    gap: var(--space-2);
+    align-items: center;
+    font-weight: 700;
+    color: var(--color-primary-strong);
+  }
+
+  .tag--alert {
+    color: #fff;
+    background: var(--color-primary-strong);
+  }
+
+  .source-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  /* ---------- Boletín ---------- */
+  .checks {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .check {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    min-height: var(--tap-target);
+    padding-block: var(--space-1);
+  }
+
+  .check input {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .check small {
+    color: var(--color-muted);
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: var(--space-2);
+  }
+
+  .segmented__item {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: var(--tap-target);
+    padding-inline: var(--space-4);
+    font-weight: 700;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+  }
+
+  .mail {
+    overflow: hidden;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .mail__bar {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-bottom: 3px solid var(--color-primary);
+  }
+
+  .mail__body {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .mail__list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .mail__item {
+    display: grid;
+    gap: var(--space-1);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 3px solid var(--color-primary);
+  }
+
+  .mail__item span,
+  .mail__more {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  /* ---------- Agenda y documentos ---------- */
+  .agenda {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .agenda__item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  .agenda__item small,
+  .doc-list__item small {
+    display: block;
+    color: var(--color-muted);
+  }
+
+  .agenda__date {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+
+  .agenda__date b {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-primary);
+  }
+
+  .doc-list__item--icon {
+    display: flex;
+    justify-content: flex-start;
+    text-align: start;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .doc-list__item--icon .icon {
+    color: var(--color-primary-strong);
+  }
+
+  /* ---------- Preguntas frecuentes ---------- */
+  .faq {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .faq__item {
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  .faq__item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq__item[open] {
+    border-color: var(--color-primary);
+  }
+
+  .faq__item p {
+    margin-top: var(--space-3);
+    color: var(--color-muted);
+  }
+
+  .card__icon .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

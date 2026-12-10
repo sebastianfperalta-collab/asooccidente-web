@@ -1,0 +1,77 @@
+{
+  "beneficios": [
+    {
+      "icono": "newspaper",
+      "titulo": "Lisecop: boletín de licitaciones",
+      "texto": "Procesos de SECOP II según su industria, en su correo."
+    },
+    {
+      "icono": "landmark",
+      "titulo": "Representación y asuntos públicos",
+      "texto": "Gestión ante autoridades locales y seguimiento a la normativa que afecta a su operación."
+    },
+    {
+      "icono": "graduation-cap",
+      "titulo": "Capacitaciones sectoriales",
+      "texto": "Formación en productividad, comercio exterior y contratación estatal."
+    },
+    {
+      "icono": "handshake",
+      "titulo": "Networking entre afiliados",
+      "texto": "Encuentros y ruedas de negocio con las empresas de la zona."
+    },
+    {
+      "icono": "badge-percent",
+      "titulo": "Convenios y descuentos",
+      "texto": "Tarifas preferenciales con proveedores de servicios, seguros y logística."
+    },
+    {
+      "icono": "users",
+      "titulo": "Bolsa de empleo y talento",
+      "texto": "Articulación con instituciones educativas de la región."
+    },
+    {
+      "icono": "scale",
+      "titulo": "Asesoría jurídica y tributaria",
+      "texto": "Orientación de especialistas en normativa laboral, tributaria y de comercio exterior."
+    }
+  ],
+  "agenda": [
+    {
+      "dia": "15",
+      "mes": "DIC",
+      "titulo": "Rueda de negocios de fin de año",
+      "lugar": "Mosquera, sede ASOOCCIDENTE"
+    },
+    {
+      "dia": "21",
+      "mes": "ENE",
+      "titulo": "Taller: cómo participar en licitaciones públicas",
+      "lugar": "Virtual"
+    },
+    {
+      "dia": "04",
+      "mes": "FEB",
+      "titulo": "Mesa de movilidad con entidades públicas",
+      "lugar": "Funza"
+    }
+  ],
+  "documentos": [
+    {
+      "titulo": "Guía rápida de SECOP II para proveedores",
+      "tipo": "PDF · 12 páginas"
+    },
+    {
+      "titulo": "Resumen de normativa ambiental industrial 2026",
+      "tipo": "PDF · 8 páginas"
+    },
+    {
+      "titulo": "Directorio de afiliados y contactos",
+      "tipo": "Hoja de cálculo"
+    },
+    {
+      "titulo": "Calendario tributario para empresas",
+      "tipo": "PDF · 2 páginas"
+    }
+  ]
+}

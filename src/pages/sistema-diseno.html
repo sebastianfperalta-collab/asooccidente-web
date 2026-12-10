@@ -1,0 +1,82 @@
+---
+title: Sistema de diseño
+description: Colores, tipografía, espaciado, componentes y movimiento de la interfaz de ASOOCCIDENTE.
+nav: sistema
+page: sistema
+---
+<section class="page-hero page-hero--foto">
+  <img class="page-hero__bg" src="assets/img/fotos/tecnologia.jpg" width="1800" height="1200" alt="" fetchpriority="high" />
+  <div class="container page-hero__inner">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> / Sistema de diseño</p>
+    <h1>Sistema de diseño</h1>
+    <p class="page-hero__lead">Las reglas visuales de la interfaz: salen del Manual Corporativo y viven como variables CSS (design tokens).</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-color">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">01 · Color</p><h2 id="ds-color">Paleta</h2><p>El naranja es el protagonista; el negro cálido da profundidad. Nunca se aplican sombras ni efectos al logotipo.</p></div>
+    <ul class="ds-swatches"><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-primary)"></span><strong>Naranja ASOOCCIDENTE</strong><code>#E55A24</code><span>Color de marca: botones, acentos, iconos</span><code>--color-primary</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-primary-strong)"></span><strong>Naranja profundo</strong><code>#B43B0A</code><span>Texto y enlaces sobre fondo claro (contraste AA)</span><code>--color-primary-strong</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-primary-soft)"></span><strong>Naranja suave</strong><code>#FDECE4</code><span>Fondos de iconos, chips y botones secundarios</span><code>--color-primary-soft</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-ink)"></span><strong>Negro cálido</strong><code>#201815</code><span>Texto principal y secciones oscuras</span><code>--color-ink</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-ink-soft)"></span><strong>Negro suave</strong><code>#3A302B</code><span>Superficies oscuras secundarias</span><code>--color-ink-soft</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-muted)"></span><strong>Gris cálido</strong><code>#665A53</code><span>Texto secundario</span><code>--color-muted</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-warm)"></span><strong>Crema</strong><code>#FAF5F0</code><span>Fondos de sección</span><code>--color-warm</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-line)"></span><strong>Línea</strong><code>#E6DCD4</code><span>Bordes y divisores</span><code>--color-line</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-paper)"></span><strong>Blanco</strong><code>#FFFFFF</code><span>Tarjetas y superficies</span><code>--color-paper</code></li><li class="ds-sw"><span class="ds-sw__color" style="background: var(--color-focus)"></span><strong>Foco</strong><code>#0B57D0</code><span>Anillo de foco accesible</span><code>--color-focus</code></li></ul>
+  </div>
+</section>
+
+<section class="section section--warm" aria-labelledby="ds-tipo">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">02 · Tipografía</p><h2 id="ds-tipo">Patua One + Helvetica</h2><p>Solo dos familias, las del manual: Patua One para titulares y frases cortas; Helvetica (Arial como alternativa) para todo el texto.</p></div>
+    <div class="grid grid--2">
+      <div class="card"><p class="eyebrow">Patua One · titulares</p><p class="ds-t3">Conectamos empresas</p><p class="ds-t2">Fortalecemos alianzas</p><p class="ds-t1">Servicios que ofrecemos</p><code>--font-display · --text-3xl / 2xl / xl</code></div>
+      <div class="card"><p class="eyebrow">Helvetica · texto</p><p class="ds-body-l">Entidad sin ánimo de lucro que agrupa la vocación industrial multisectorial de la Sabana de Occidente.</p><p>Texto base de 16 px con interlineado amplio para lectura cómoda en pantallas pequeñas y grandes.</p><p class="card__meta">Texto auxiliar y metadatos · 14 px</p><code>--font-body · --text-base / sm</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-forma">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">03 · Espacio y forma</p><h2 id="ds-forma">Espaciado, radios y elevación</h2></div>
+    <div class="grid grid--2">
+      <div class="card"><p class="eyebrow">Escala de 4 px</p><ul class="ds-spaces"><li><span class="ds-space" style="width: var(--space-1)"></span><code>--space-1</code></li><li><span class="ds-space" style="width: var(--space-2)"></span><code>--space-2</code></li><li><span class="ds-space" style="width: var(--space-3)"></span><code>--space-3</code></li><li><span class="ds-space" style="width: var(--space-4)"></span><code>--space-4</code></li><li><span class="ds-space" style="width: var(--space-5)"></span><code>--space-5</code></li><li><span class="ds-space" style="width: var(--space-6)"></span><code>--space-6</code></li><li><span class="ds-space" style="width: var(--space-7)"></span><code>--space-7</code></li><li><span class="ds-space" style="width: var(--space-8)"></span><code>--space-8</code></li><li><span class="ds-space" style="width: var(--space-9)"></span><code>--space-9</code></li></ul></div>
+      <div class="card"><p class="eyebrow">Radios y sombras</p>
+        <ul class="ds-shapes"><li><span class="ds-shape" style="border-radius: var(--radius-sm)"></span><code>--radius-sm 6 px</code></li><li><span class="ds-shape" style="border-radius: var(--radius-md)"></span><code>--radius-md 14 px</code></li><li><span class="ds-shape" style="border-radius: var(--radius-pill)"></span><code>--radius-pill</code></li><li><span class="ds-shape" style="box-shadow: var(--shadow-card)"></span><code>--shadow-card</code></li><li><span class="ds-shape" style="box-shadow: var(--shadow-pop)"></span><code>--shadow-pop</code></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--warm" aria-labelledby="ds-boton">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">04 · Controles</p><h2 id="ds-boton">Botones, filtros y formularios</h2></div>
+    <div class="grid grid--2">
+      <div class="card"><p class="eyebrow">Botones</p><p class="ds-row"><a class="button" href="#ds-boton">Primario</a><a class="button button--ghost" href="#ds-boton">Secundario</a><a class="button button--small" href="#ds-boton">Pequeño</a></p><p class="ds-row"><a class="media-card__mas" href="#ds-boton">Ver más</a><span class="svc-card__go ds-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"/></svg></span></p></div>
+      <div class="card"><p class="eyebrow">Filtros (chips)</p><p class="ds-row"><button class="chip" type="button" aria-pressed="true">Metalmecánica</button><button class="chip" type="button" aria-pressed="false">Química</button><button class="chip" type="button" aria-pressed="false">Logística</button></p>
+        <div class="form__field"><label class="form__label" for="ds-campo">Campo de texto</label><input class="form__control" id="ds-campo" placeholder="Empresa, sector o dirección" /></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dots-deco" aria-labelledby="ds-cards">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">05 · Tarjetas</p><h2 id="ds-cards">Componentes de tarjeta</h2><p>Dos familias con la misma animación: aparición escalonada, elevación, giro del icono, zoom de foto y barrido del acento. Pase el cursor o use el teclado para verlas.</p></div>
+    <div class="cards">
+      <article class="svc-card" data-reveal><span class="svc-card__mark" aria-hidden="true">Servicio 01</span><span class="svc-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#handshake"/></svg></span><h3 class="svc-card__title">Tarjeta de servicio</h3><p>Icono en círculo, marca de agua vertical y botón de flecha.</p><a class="svc-card__go" href="#ds-cards" aria-label="Ejemplo de tarjeta de servicio"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-right"/></svg></a></article>
+      <article class="media-card" data-reveal><div class="media-card__foto"><img src="assets/img/fotos/logistica-m.jpg" width="900" height="600" alt="" loading="lazy" /></div><div class="media-card__cuerpo"><span class="media-card__badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#truck"/></svg></span><p class="media-card__eyebrow">Sector tres</p><h3 class="media-card__title">Tarjeta con foto</h3><p class="media-card__texto">Corte diagonal, insignia circular y botón de acción.</p><a class="media-card__mas" href="#ds-cards" aria-label="Ver más: ejemplo de tarjeta con foto">Ver más</a></div></article>
+      <article class="card" data-reveal><span class="card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#trending-up"/></svg></span><h3 class="card__title">Tarjeta base</h3><p>Para contenido simple: misión, visión, requisitos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--warm" aria-labelledby="ds-icon">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">06 · Iconografía y fotografía</p><h2 id="ds-icon">Iconos de trazo</h2><p>Iconos de trazo uniforme (set Lucide, provisional hasta usar Flaticon). Las fotos de relleno llevan degradado oscuro para garantizar contraste del texto.</p></div>
+    <ul class="ds-icons"><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#factory"/></svg><code>factory</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#truck"/></svg><code>truck</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#flask-conical"/></svg><code>flask-conical</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#cog"/></svg><code>cog</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#shirt"/></svg><code>shirt</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#heart-pulse"/></svg><code>heart-pulse</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#recycle"/></svg><code>recycle</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wheat"/></svg><code>wheat</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#landmark"/></svg><code>landmark</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#handshake"/></svg><code>handshake</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#graduation-cap"/></svg><code>graduation-cap</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#scale"/></svg><code>scale</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#megaphone"/></svg><code>megaphone</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#newspaper"/></svg><code>newspaper</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#users"/></svg><code>users</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#briefcase"/></svg><code>briefcase</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#trending-up"/></svg><code>trending-up</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#map-pin"/></svg><code>map-pin</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><code>mail</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg><code>calendar</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sparkles"/></svg><code>sparkles</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg><code>shield-check</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#filter"/></svg><code>filter</code></li><li class="ds-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#search"/></svg><code>search</code></li></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-mov">
+  <div class="container">
+    <div class="section__head"><p class="eyebrow">07 · Movimiento</p><h2 id="ds-mov">Principios de animación</h2></div>
+    <div class="cards">
+      <article class="svc-card" data-reveal><span class="svc-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sparkles"/></svg></span><h3 class="svc-card__title">Aparición</h3><p>Los bloques entran de abajo hacia arriba, escalonados cada 90 ms.</p></article>
+      <article class="svc-card" data-reveal><span class="svc-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#trending-up"/></svg></span><h3 class="svc-card__title">Elevación</h3><p>Al pasar el cursor la tarjeta sube 8 px y gana sombra en 0,4 s.</p></article>
+      <article class="svc-card" data-reveal><span class="svc-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#shield-check"/></svg></span><h3 class="svc-card__title">Accesible</h3><p>Con «reducir movimiento» activo, todo aparece sin animar.</p></article>
+    </div>
+  </div>
+</section>

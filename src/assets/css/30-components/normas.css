@@ -1,0 +1,175 @@
+/*
+ * Beneficios para socios (primera tarjeta destacada a todo el ancho) y
+ * "Marco normativo" (columnas con foto y lista de documentos descargables).
+ */
+@layer components {
+  .cards--3 > .svc-card--destacada {
+    grid-column: 1 / -1;
+    padding-inline-end: var(--space-6);
+    color: #fff;
+    background:
+      radial-gradient(circle at 92% 20%, rgb(229 90 36 / 45%), transparent 45%),
+      var(--color-ink, #201815);
+    border-color: transparent;
+  }
+
+  .svc-card--destacada .svc-card__title,
+  .svc-card--destacada p {
+    max-width: 38rem;
+    color: #fff;
+  }
+
+  .svc-card--destacada .svc-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .svc-card--destacada .svc-card__mark {
+    color: rgb(255 255 255 / 18%);
+  }
+
+  .normas {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  @media (width >= 56rem) {
+    .normas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .norma {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .norma__foto {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 11rem;
+    padding: var(--space-5);
+    overflow: hidden;
+    background: var(--color-ink, #201815);
+  }
+
+  .norma__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .norma__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(32 24 21 / 10%), rgb(32 24 21 / 85%));
+  }
+
+  .norma:hover .norma__foto img {
+    transform: scale(1.08);
+  }
+
+  .norma__titulo {
+    position: relative;
+    z-index: 1;
+    padding-inline-start: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: #fff;
+    border-inline-start: 4px solid var(--color-primary);
+  }
+
+  .norma__lista {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .norma__item {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+    border-block-start: 1px solid var(--color-line);
+    transition: background 0.25s;
+  }
+
+  .norma__item:first-child {
+    border-block-start: 0;
+  }
+
+  .norma__item:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .norma__ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-primary-strong);
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+    transition:
+      transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .norma__ico .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .norma__item:hover .norma__ico {
+    color: #fff;
+    background: var(--color-primary);
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .norma__txt {
+    display: grid;
+    flex: 1;
+    gap: 0.1rem;
+  }
+
+  .norma__txt small {
+    color: var(--color-muted);
+  }
+
+  .norma__dl {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary-strong);
+    text-decoration: none;
+    border: 1.5px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .norma__dl:hover,
+  .norma__dl:focus-visible {
+    color: #fff;
+    background: var(--color-primary-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .norma *,
+    .norma__item * {
+      transition: none;
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,161 @@
+@layer components {
+  .card {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-ink);
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+  }
+
+  .card__title {
+    font-size: var(--text-xl);
+  }
+
+  .card__meta {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .card--dark {
+    color: var(--color-paper);
+    background: var(--color-ink-soft);
+    border-color: rgb(255 255 255 / 12%);
+  }
+
+  .card--dark .card__meta {
+    color: rgb(255 255 255 / 70%);
+  }
+
+  /* Tarjeta de noticia con miniatura decorativa (sustituir por fotografía real) */
+  .card--news {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .card--news .card__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .card__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--color-ink) 0%, var(--color-ink-soft) 100%);
+  }
+
+  .card__media img {
+    width: 28%;
+    opacity: 0.9;
+  }
+
+  .tag {
+    display: inline-block;
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-pill);
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .split--top {
+    align-items: start;
+  }
+
+  .quote-block {
+    padding: var(--space-6);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-paper);
+    background: var(--color-ink);
+    border-inline-start: 0.5rem solid var(--color-primary);
+    border-radius: var(--radius-md);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+
+  .steps__item {
+    position: relative;
+    padding: var(--space-4) var(--space-4) var(--space-4) 4rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    counter-increment: step;
+  }
+
+  .steps__item::before {
+    content: counter(step);
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-start: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    background: var(--color-primary);
+    border-radius: 50%;
+  }
+
+  .doc-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .doc-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  .notice {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    background: var(--color-primary-soft);
+    border-inline-start: 0.35rem solid var(--color-primary);
+    border-radius: var(--radius-sm);
+  }
+}

@@ -1,0 +1,5 @@
+/*
+ * Orden de capas de la cascada (de menor a mayor prioridad).
+ * Declarado una sola vez: ningún selector necesita !important para ganar.
+ */
+@layer reset, tokens, base, layout, components, utilities;

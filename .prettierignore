@@ -1,0 +1,6 @@
+dist
+node_modules
+src/assets/vendor
+package-lock.json
+src/partials
+src/pages

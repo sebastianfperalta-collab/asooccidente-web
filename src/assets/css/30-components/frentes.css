@@ -1,0 +1,156 @@
+/*
+ * "Frentes de trabajo": tarjeta horizontal con foto, número grande, icono y lista de acciones.
+ * Misma animación que el resto de tarjetas (elevación, zoom de foto, giro de icono).
+ */
+@layer components {
+  .frentes {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+  }
+
+  .frente {
+    display: grid;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s;
+  }
+
+  .frente:hover {
+    box-shadow: var(--shadow-pop);
+    transform: translateY(-8px);
+  }
+
+  .frente__foto {
+    position: relative;
+    min-height: 12rem;
+    overflow: hidden;
+  }
+
+  .frente__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .frente__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgb(229 90 36 / 70%), rgb(32 24 21 / 55%));
+  }
+
+  .frente:hover .frente__foto img {
+    transform: scale(1.12);
+  }
+
+  .frente__num {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-start: var(--space-4);
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+  }
+
+  .frente__cuerpo {
+    display: grid;
+    gap: var(--space-2);
+    align-content: center;
+    padding: var(--space-5);
+  }
+
+  .frente__icono {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-primary-strong);
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .frente__icono .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .frente:hover .frente__icono {
+    color: #fff;
+    background: var(--color-primary);
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .frente__titulo {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.15;
+  }
+
+  .frente p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .frente__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    list-style: none;
+  }
+
+  .frente__lista li {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary-strong);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-pill);
+  }
+
+  .frente__lista .icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  @media (width >= 48rem) {
+    .frente {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .frentes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frente,
+    .frente *,
+    .frente:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+}

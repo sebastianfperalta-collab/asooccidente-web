@@ -1,0 +1,355 @@
+/*
+ * Sistema de tarjetas de ASOOCCIDENTE.
+ *  - .svc-card   → servicios: icono en círculo, marca de agua vertical y botón de flecha.
+ *  - .media-card → sectores y noticias: foto con corte diagonal, insignia circular y botón "Ver más".
+ * Animación común: aparición escalonada, elevación, zoom de foto, giro del icono y barrido del acento.
+ * Tipografías: solo las del manual (tokens). Todo respeta prefers-reduced-motion.
+ */
+@layer components {
+  .cards {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  }
+
+  .cards--3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .cards--2 {
+    grid-template-columns: 1fr;
+  }
+
+  @media (width >= 48rem) {
+    .cards--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cards--valores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (width < 36rem) {
+    .cards--valores {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Trama de puntos decorativa (referencia: cuadrícula naranja en la esquina) */
+  .dots-deco {
+    position: relative;
+  }
+
+  .dots-deco::after {
+    content: '';
+    position: absolute;
+    inset-block-end: var(--space-5);
+    inset-inline-end: 0;
+    width: 7rem;
+    height: 7rem;
+    pointer-events: none;
+    background-image: radial-gradient(var(--color-primary) 1.6px, transparent 2px);
+    background-size: 0.9rem 0.9rem;
+    opacity: 0.35;
+  }
+
+  /* ---------- Tarjeta de servicio ---------- */
+  .svc-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-height: 15rem;
+    padding: var(--space-5) var(--space-5) var(--space-7) var(--space-5);
+    overflow: hidden;
+    background: linear-gradient(160deg, #fff 55%, var(--color-warm));
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow:
+      0 1px 2px rgb(32 24 21 / 6%),
+      0 10px 24px rgb(32 24 21 / 6%);
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s,
+      border-color 0.4s;
+  }
+
+  .svc-card__mark {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-3);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: transparent;
+    text-transform: uppercase;
+    pointer-events: none;
+    writing-mode: vertical-rl;
+    -webkit-text-stroke: 1px var(--color-line);
+    transition:
+      transform 0.5s,
+      -webkit-text-stroke-color 0.4s;
+  }
+
+  .svc-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-primary-strong);
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(229 90 36 / 25%);
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .svc-card__icon .icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .svc-card__title {
+    max-width: 78%;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.15;
+  }
+
+  .svc-card p {
+    max-width: 78%;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .svc-card__go {
+    position: absolute;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    background: var(--color-warm);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      transform 0.3s;
+  }
+
+  .svc-card::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), #ffa36e);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s;
+  }
+
+  .svc-card:hover,
+  .svc-card:focus-within {
+    border-color: rgb(229 90 36 / 45%);
+    box-shadow: var(--shadow-pop);
+    transform: translateY(-8px);
+  }
+
+  .svc-card:hover::after,
+  .svc-card:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  .svc-card:hover .svc-card__icon,
+  .svc-card:focus-within .svc-card__icon {
+    color: #fff;
+    background: var(--color-primary);
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .svc-card:hover .svc-card__mark,
+  .svc-card:focus-within .svc-card__mark {
+    transform: translateY(-6px);
+    -webkit-text-stroke-color: rgb(229 90 36 / 45%);
+  }
+
+  .svc-card:hover .svc-card__go,
+  .svc-card:focus-within .svc-card__go {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateX(3px);
+  }
+
+  /* Variante con texto largo (misión, visión, frentes de trabajo): sin botón inferior */
+  .svc-card--texto {
+    min-height: 0;
+    padding-bottom: var(--space-6);
+  }
+
+  .svc-card--texto .svc-card__title,
+  .svc-card--texto p {
+    max-width: 88%;
+  }
+
+  .svc-card--mini {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+
+  /* ---------- Tarjeta con foto ---------- */
+  .media-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s;
+  }
+
+  .media-card__foto {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+  }
+
+  .cards--2 .media-card__foto {
+    aspect-ratio: 2 / 1;
+  }
+
+  .media-card__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .media-card__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(32 24 21 / 45%), transparent 55%);
+  }
+
+  .media-card__badge {
+    position: absolute;
+    inset-block-start: -2.6rem;
+    inset-inline-end: var(--space-4);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: #fff;
+    background: linear-gradient(145deg, #ff7a3d, var(--color-primary));
+    border: 4px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgb(229 90 36 / 40%);
+    transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .media-card__badge .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .media-card__cuerpo {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding: var(--space-5);
+  }
+
+  .media-card__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary-strong);
+    text-transform: uppercase;
+  }
+
+  .media-card__title {
+    max-width: 85%;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.15;
+  }
+
+  .media-card__texto {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .media-card__mas {
+    justify-self: start;
+    min-height: 2.25rem;
+    padding: 0.45rem var(--space-4);
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary-strong);
+    text-decoration: none;
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-pill);
+    transition:
+      background 0.3s,
+      color 0.3s,
+      padding 0.3s;
+  }
+
+  .media-card__mas::after {
+    content: ' →';
+  }
+
+  .media-card:hover,
+  .media-card:focus-within {
+    box-shadow: var(--shadow-pop);
+    transform: translateY(-8px);
+  }
+
+  .media-card:hover .media-card__foto img,
+  .media-card:focus-within .media-card__foto img {
+    transform: scale(1.12);
+  }
+
+  .media-card:hover .media-card__badge,
+  .media-card:focus-within .media-card__badge {
+    transform: rotate(12deg) scale(1.12);
+  }
+
+  .media-card:hover .media-card__mas,
+  .media-card:focus-within .media-card__mas {
+    padding-inline: var(--space-5);
+    color: #fff;
+    background: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-card,
+    .svc-card *,
+    .media-card,
+    .media-card * {
+      transition: none;
+    }
+
+    .svc-card:hover,
+    .media-card:hover {
+      transform: none;
+    }
+  }
+}

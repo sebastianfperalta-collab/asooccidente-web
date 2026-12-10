@@ -1,0 +1,103 @@
+/* Preguntas frecuentes: introducción fija a la izquierda y acordeón numerado a la derecha. */
+@layer components {
+  .faq-layout {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .faq-layout__intro {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .faq-layout__intro > .faq-layout__lead {
+    color: var(--color-muted);
+  }
+
+  @media (width >= 56rem) {
+    .faq-layout {
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: var(--space-7, 4rem);
+    }
+
+    .faq-layout__intro {
+      position: sticky;
+      inset-block-start: 6rem;
+    }
+  }
+
+  .faq__item {
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .faq__item summary {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary::after {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin-inline-start: auto;
+    font-size: 1.2rem;
+    line-height: 2rem;
+    color: var(--color-primary-strong);
+    text-align: center;
+    content: '+';
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+    transition:
+      transform 0.3s,
+      background 0.3s,
+      color 0.3s;
+  }
+
+  .faq__item[open] summary::after {
+    color: #fff;
+    content: '−';
+    background: var(--color-primary);
+    transform: rotate(180deg);
+  }
+
+  .faq__n {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-primary-strong);
+  }
+
+  .faq__q {
+    flex: 1;
+  }
+
+  .faq__item p {
+    padding: 0 var(--space-5) var(--space-4) calc(var(--space-5) + 2.2rem);
+    margin: 0;
+  }
+
+  .faq__item:hover {
+    box-shadow: var(--shadow-pop);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__item,
+    .faq__item summary::after {
+      transition: none;
+    }
+  }
+}

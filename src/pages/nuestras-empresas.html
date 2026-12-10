@@ -1,0 +1,52 @@
+---
+title: Nuestras empresas
+description: Directorio y mapa interactivo de las empresas afiliadas a ASOOCCIDENTE en la zona industrial de occidente de la Sabana de Bogotá.
+nav: empresas
+page: empresas
+---
+<section class="page-hero page-hero--foto">
+  <img class="page-hero__bg" src="assets/img/fotos/parque-aereo.jpg" width="1800" height="1348" alt="" fetchpriority="high" />
+  <div class="container page-hero__inner">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> / Nuestras empresas</p>
+    <h1>Nuestras empresas</h1>
+    <p class="page-hero__lead">Encuentre a las empresas afiliadas por nombre, sector o municipio, en el mapa o en la lista.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="directory" data-directory data-view="lista">
+      <div class="directory__toolbar">
+        <div class="directory__search">
+          <div class="form__field">
+            <label class="form__label" for="busqueda">Buscar empresa, sector o municipio</label>
+            <input class="form__control" id="busqueda" type="search" data-busqueda autocomplete="off" placeholder="Ej. logística, Siberia, plásticos" />
+          </div>
+          <p class="directory__count" data-conteo role="status" aria-live="polite"></p>
+          <button class="button button--small button--ghost" type="button" data-limpiar hidden>Limpiar filtros</button>
+        </div>
+        <div class="directory__views" role="group" aria-label="Elegir vista">
+          <button class="chip" type="button" data-vista="lista" aria-pressed="true">Lista</button>
+          <button class="chip" type="button" data-vista="mapa" aria-pressed="false">Mapa</button>
+        </div>
+        <div>
+          <p class="form__label" id="filtro-sector">Filtrar por sector</p>
+          <div class="chips" data-chips role="group" aria-labelledby="filtro-sector"></div>
+        </div>
+      </div>
+
+      <div class="directory__body">
+        <div>
+          <h2 class="visually-hidden">Resultados</h2>
+          <div class="directory__list" data-lista aria-label="Lista de empresas"></div>
+          <p class="directory__empty" data-vacio hidden>No hay empresas con esos filtros. Pruebe otra búsqueda o limpie los filtros.</p>
+        </div>
+        <div class="directory__map map-shell">
+          <div class="map" data-mapa role="region" aria-label="Mapa 3D de la zona industrial con las empresas afiliadas"></div>
+          <p class="map__status" data-estado-mapa hidden role="status"></p>
+        </div>
+      </div>
+      <noscript><p class="notice">Para ver el mapa y filtrar es necesario activar JavaScript.</p></noscript>
+    </div>
+  </div>
+</section>

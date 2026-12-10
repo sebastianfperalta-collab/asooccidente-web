@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} | ASOOCCIDENTE</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#201815" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ASOOCCIDENTE" />
+    <meta property="og:title" content="{{title}} | ASOOCCIDENTE" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <link rel="icon" type="image/png" href="assets/img/logo-engranaje.png" />
+    <link rel="preload" href="assets/fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ASOOCCIDENTE",
+        "alternateName": "Asociación de Industriales y Empresarios de la Sabana de Bogotá",
+        "url": "https://asooccidente.co/",
+        "logo": "https://asooccidente.co/assets/img/logo-asooccidente.png"
+      }
+    </script>
+  </head>
+  <body data-page="{{page}}">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {{> header}}
+    <main id="contenido">
+      {{content}}
+    </main>
+    {{> footer}}
+  </body>
+</html>
