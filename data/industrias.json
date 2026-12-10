@@ -1,0 +1,113 @@
+{
+  "industrias": [
+    {
+      "id": "alimentos",
+      "nombre": "Alimentos y agroindustria",
+      "icono": "wheat",
+      "unspsc": [
+        {
+          "codigo": "50",
+          "nombre": "Alimentos, bebidas y tabaco"
+        },
+        {
+          "codigo": "10",
+          "nombre": "Material vivo vegetal y animal"
+        }
+      ]
+    },
+    {
+      "id": "quimica-plasticos",
+      "nombre": "Química, plásticos y caucho",
+      "icono": "flask-conical",
+      "unspsc": [
+        {
+          "codigo": "12",
+          "nombre": "Químicos y gases"
+        },
+        {
+          "codigo": "13",
+          "nombre": "Resinas, cauchos y plásticos"
+        }
+      ]
+    },
+    {
+      "id": "metalmecanica",
+      "nombre": "Metalmecánica y electromecánica",
+      "icono": "cog",
+      "unspsc": [
+        {
+          "codigo": "23",
+          "nombre": "Maquinaria industrial"
+        },
+        {
+          "codigo": "26",
+          "nombre": "Equipos de energía y distribución"
+        },
+        {
+          "codigo": "31",
+          "nombre": "Componentes y suministros de manufactura"
+        }
+      ]
+    },
+    {
+      "id": "logistica",
+      "nombre": "Logística y distribución",
+      "icono": "truck",
+      "unspsc": [
+        {
+          "codigo": "78",
+          "nombre": "Transporte, almacenaje y correo"
+        },
+        {
+          "codigo": "25",
+          "nombre": "Vehículos y equipo de transporte"
+        }
+      ]
+    },
+    {
+      "id": "textil-empaques",
+      "nombre": "Textil, empaques y manufactura",
+      "icono": "shirt",
+      "unspsc": [
+        {
+          "codigo": "53",
+          "nombre": "Ropa, maletas y productos de aseo"
+        },
+        {
+          "codigo": "24",
+          "nombre": "Manejo y empaque de materiales"
+        }
+      ]
+    },
+    {
+      "id": "salud-cuidado",
+      "nombre": "Salud y cuidado personal",
+      "icono": "heart-pulse",
+      "unspsc": [
+        {
+          "codigo": "51",
+          "nombre": "Medicamentos y productos farmacéuticos"
+        },
+        {
+          "codigo": "42",
+          "nombre": "Equipo médico y suministros"
+        }
+      ]
+    },
+    {
+      "id": "servicios-ambiente",
+      "nombre": "Servicios y ambiente",
+      "icono": "recycle",
+      "unspsc": [
+        {
+          "codigo": "77",
+          "nombre": "Servicios medioambientales"
+        },
+        {
+          "codigo": "76",
+          "nombre": "Servicios de limpieza industrial"
+        }
+      ]
+    }
+  ]
+}

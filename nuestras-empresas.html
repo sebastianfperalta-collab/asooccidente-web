@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nuestras empresas | ASOOCCIDENTE</title>
+    <meta name="description" content="Directorio y mapa interactivo de las empresas afiliadas a ASOOCCIDENTE en la zona industrial de occidente de la Sabana de Bogotá." />
+    <meta name="theme-color" content="#201815" />
+    <link rel="canonical" href="https://asooccidente.co/nuestras-empresas.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ASOOCCIDENTE" />
+    <meta property="og:title" content="Nuestras empresas | ASOOCCIDENTE" />
+    <meta property="og:description" content="Directorio y mapa interactivo de las empresas afiliadas a ASOOCCIDENTE en la zona industrial de occidente de la Sabana de Bogotá." />
+    <meta property="og:url" content="https://asooccidente.co/nuestras-empresas.html" />
+    <link rel="icon" type="image/png" href="assets/img/logo-engranaje.png" />
+    <link rel="preload" href="assets/fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ASOOCCIDENTE",
+        "alternateName": "Asociación de Industriales y Empresarios de la Sabana de Bogotá",
+        "url": "https://asooccidente.co/",
+        "logo": "https://asooccidente.co/assets/img/logo-asooccidente.png"
+      }
+    </script>
+  </head>
+  <body data-page="empresas">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="index.html">
+      <img src="assets/img/logo-asooccidente.png" width="145" height="80" alt="ASOOCCIDENTE, Asociación de Industriales y Empresarios de la Sabana de Bogotá. Ir al inicio" />
+    </a>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span aria-hidden="true">☰</span> Menú
+    </button>
+    <nav class="site-nav" id="menu-principal" aria-label="Principal" data-open="true">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" data-nav="inicio" href="index.html">Inicio</a></li>
+        <li><a class="site-nav__link" data-nav="quienes" href="quienes-somos.html">Quiénes somos</a></li>
+        <li><a class="site-nav__link" data-nav="impacto" href="como-impactamos.html">¿Cómo impactamos?</a></li>
+        <li><a class="site-nav__link" data-nav="empresas" aria-current="page" href="nuestras-empresas.html">Nuestras empresas</a></li>
+        <li><a class="site-nav__link" data-nav="noticias" href="noticias.html">Noticias</a></li>
+        <li><a class="site-nav__link" data-nav="normativa" href="marco-normativo.html">Marco normativo</a></li>
+        <li><a class="site-nav__link" data-nav="socios" href="socios.html">Socios</a></li>
+        <li><a class="site-nav__link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+        <li><a class="button button--small" data-nav="afiliacion" href="afiliacion.html">Afilie su empresa</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    <main id="contenido">
+      <section class="page-hero page-hero--foto">
+  <img class="page-hero__bg" src="assets/img/fotos/parque-aereo.jpg" width="1800" height="1348" alt="" fetchpriority="high" />
+  <div class="container page-hero__inner">
+    <p class="breadcrumb"><a href="index.html">Inicio</a> / Nuestras empresas</p>
+    <h1>Nuestras empresas</h1>
+    <p class="page-hero__lead">Encuentre a las empresas afiliadas por nombre, sector o municipio, en el mapa o en la lista.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="directory" data-directory data-view="lista">
+      <div class="directory__toolbar">
+        <div class="directory__search">
+          <div class="form__field">
+            <label class="form__label" for="busqueda">Buscar empresa, sector o municipio</label>
+            <input class="form__control" id="busqueda" type="search" data-busqueda autocomplete="off" placeholder="Ej. logística, Siberia, plásticos" />
+          </div>
+          <p class="directory__count" data-conteo role="status" aria-live="polite"></p>
+          <button class="button button--small button--ghost" type="button" data-limpiar hidden>Limpiar filtros</button>
+        </div>
+        <div class="directory__views" role="group" aria-label="Elegir vista">
+          <button class="chip" type="button" data-vista="lista" aria-pressed="true">Lista</button>
+          <button class="chip" type="button" data-vista="mapa" aria-pressed="false">Mapa</button>
+        </div>
+        <div>
+          <p class="form__label" id="filtro-sector">Filtrar por sector</p>
+          <div class="chips" data-chips role="group" aria-labelledby="filtro-sector"></div>
+        </div>
+      </div>
+
+      <div class="directory__body">
+        <div>
+          <h2 class="visually-hidden">Resultados</h2>
+          <div class="directory__list" data-lista aria-label="Lista de empresas"></div>
+          <p class="directory__empty" data-vacio hidden>No hay empresas con esos filtros. Pruebe otra búsqueda o limpie los filtros.</p>
+        </div>
+        <div class="directory__map map-shell">
+          <div class="map" data-mapa role="region" aria-label="Mapa 3D de la zona industrial con las empresas afiliadas"></div>
+          <p class="map__status" data-estado-mapa hidden role="status"></p>
+        </div>
+      </div>
+      <noscript><p class="notice">Para ver el mapa y filtrar es necesario activar JavaScript.</p></noscript>
+    </div>
+  </div>
+</section>
+
+    </main>
+    <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <img class="site-footer__logo" src="assets/img/logo-engranaje-blanco.png" width="260" height="252" alt="" />
+        <p><strong>ASOOCCIDENTE</strong><br />Asociación de Industriales y Empresarios de la Sabana de Bogotá.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Explorar</h2>
+        <ul class="site-footer__list">
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="como-impactamos.html">¿Cómo impactamos?</a></li>
+          <li><a href="nuestras-empresas.html">Nuestras empresas</a></li>
+          <li><a href="noticias.html">Noticias y comunicados</a></li>
+          <li><a href="marco-normativo.html">Leyes, decretos y políticas</a></li>
+          <li><a href="sistema-diseno.html">Sistema de diseño</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contacto</h2>
+        <ul class="site-footer__list">
+          <li>Zona industrial de occidente, Sabana de Bogotá</li>
+          <li><a href="mailto:contacto@asooccidente.example">contacto@asooccidente.example</a></li>
+          <li>(601) 000 0000</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Síganos</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://www.facebook.com/305574069492113" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/asooccidente/" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/asooccidente" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">
+      Propuesta de rediseño con contenido de relleno. © ASOOCCIDENTE. Mapa: © colaboradores de OpenStreetMap y MapLibre.
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>

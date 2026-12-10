@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi portal | ASOOCCIDENTE</title>
+    <meta name="description" content="Panel del socio de ASOOCCIDENTE con licitaciones de SECOP II por industria (Lisecop), boletín, beneficios e información útil." />
+    <meta name="theme-color" content="#201815" />
+    <link rel="canonical" href="https://asooccidente.co/portal.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ASOOCCIDENTE" />
+    <meta property="og:title" content="Mi portal | ASOOCCIDENTE" />
+    <meta property="og:description" content="Panel del socio de ASOOCCIDENTE con licitaciones de SECOP II por industria (Lisecop), boletín, beneficios e información útil." />
+    <meta property="og:url" content="https://asooccidente.co/portal.html" />
+    <link rel="icon" type="image/png" href="assets/img/logo-engranaje.png" />
+    <link rel="preload" href="assets/fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ASOOCCIDENTE",
+        "alternateName": "Asociación de Industriales y Empresarios de la Sabana de Bogotá",
+        "url": "https://asooccidente.co/",
+        "logo": "https://asooccidente.co/assets/img/logo-asooccidente.png"
+      }
+    </script>
+  </head>
+  <body data-page="portal">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="index.html">
+      <img src="assets/img/logo-asooccidente.png" width="145" height="80" alt="ASOOCCIDENTE, Asociación de Industriales y Empresarios de la Sabana de Bogotá. Ir al inicio" />
+    </a>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span aria-hidden="true">☰</span> Menú
+    </button>
+    <nav class="site-nav" id="menu-principal" aria-label="Principal" data-open="true">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" data-nav="inicio" href="index.html">Inicio</a></li>
+        <li><a class="site-nav__link" data-nav="quienes" href="quienes-somos.html">Quiénes somos</a></li>
+        <li><a class="site-nav__link" data-nav="impacto" href="como-impactamos.html">¿Cómo impactamos?</a></li>
+        <li><a class="site-nav__link" data-nav="empresas" href="nuestras-empresas.html">Nuestras empresas</a></li>
+        <li><a class="site-nav__link" data-nav="noticias" href="noticias.html">Noticias</a></li>
+        <li><a class="site-nav__link" data-nav="normativa" href="marco-normativo.html">Marco normativo</a></li>
+        <li><a class="site-nav__link" data-nav="socios" aria-current="page" href="socios.html">Socios</a></li>
+        <li><a class="site-nav__link" data-nav="contacto" href="contacto.html">Contacto</a></li>
+        <li><a class="button button--small" data-nav="afiliacion" href="afiliacion.html">Afilie su empresa</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    <main id="contenido">
+      <section class="portal-top">
+  <img class="portal-top__bg" src="assets/img/fotos/quimica.jpg" width="1800" height="1200" alt="" />
+  <div class="container portal-top__inner">
+    <div>
+      <p class="eyebrow eyebrow--light">Portal de socios</p>
+      <h1 class="portal-top__title" data-saludo>Bienvenido</h1>
+      <p class="portal-top__meta" data-empresa-meta></p>
+    </div>
+    <button class="button button--ghost-light button--small" type="button" data-salir>
+      <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#log-out"/></svg> Cerrar sesión
+    </button>
+  </div>
+</section>
+
+<div data-portal hidden>
+  <div class="container portal-nav-wrap">
+    <nav class="portal-nav" aria-label="Secciones del portal">
+      <a href="#resumen">Resumen</a>
+      <a href="#lisecop">Lisecop</a>
+      <a href="#boletin">Mi boletín</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#util">Información útil</a>
+    </nav>
+  </div>
+
+  <section class="section section--tight" id="resumen" aria-labelledby="resumen-titulo">
+    <div class="container">
+      <h2 id="resumen-titulo" class="visually-hidden">Resumen</h2>
+      <ul class="kpis" data-kpis></ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="lisecop" aria-labelledby="lisecop-titulo">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Lisecop · SECOP II</p>
+        <h2 id="lisecop-titulo">Licitaciones para su industria</h2>
+        <p>Procesos abiertos de contratación pública, filtrados por los sectores que usted eligió.</p>
+      </div>
+      <div class="lisecop-tools">
+        <div class="form__field">
+          <label class="form__label" for="lis-busqueda">Buscar por entidad, objeto o ciudad</label>
+          <input class="form__control" id="lis-busqueda" type="search" data-lis-busqueda autocomplete="off" placeholder="Ej. Cota, suministro, transporte" />
+        </div>
+        <label class="switch"><input type="checkbox" data-lis-urgentes /> <span>Solo los que cierran en 5 días o menos</span></label>
+      </div>
+      <div class="chips mt-4" data-lis-chips role="group" aria-label="Industrias"></div>
+      <p class="directory__count mt-4" data-lis-conteo role="status" aria-live="polite"></p>
+      <div class="tenders" data-lis-lista></div>
+      <p class="directory__empty" data-lis-vacio hidden>No hay licitaciones con esos filtros. Pruebe con otras industrias o quite la búsqueda.</p>
+      <p class="source-note">Datos de ejemplo con la estructura de SECOP II. Fuente real: Colombia Compra Eficiente (ANCP), datos abiertos, licencia CC BY-SA 4.0.</p>
+    </div>
+  </section>
+
+  <section class="section section--warm" id="boletin" aria-labelledby="boletin-titulo">
+    <div class="container grid grid--2 grid--top">
+      <div>
+        <p class="eyebrow">Mi boletín</p>
+        <h2 id="boletin-titulo">Reciba las licitaciones en su correo</h2>
+        <form class="form mt-4" data-form-boletin novalidate>
+          <fieldset class="form__fieldset">
+            <legend class="form__label">Industrias a seguir</legend>
+            <div class="checks" data-bol-industrias></div>
+          </fieldset>
+          <fieldset class="form__fieldset">
+            <legend class="form__label">Frecuencia</legend>
+            <div class="segmented" role="radiogroup" aria-label="Frecuencia del boletín">
+              <label class="segmented__item"><input type="radio" name="frecuencia" value="diario" /> <span>Diario</span></label>
+              <label class="segmented__item"><input type="radio" name="frecuencia" value="semanal" /> <span>Semanal</span></label>
+            </div>
+          </fieldset>
+          <label class="check">
+            <input type="checkbox" name="consentimiento" />
+            <span>Autorizo el envío del boletín a <strong data-bol-correo></strong> y el tratamiento de mis datos según la Ley 1581 de 2012.</span>
+          </label>
+          <p class="form__error" data-bol-error role="alert" hidden></p>
+          <button class="button" type="submit">Guardar mi boletín</button>
+          <p class="form__ok" data-bol-ok role="status" hidden>Listo: guardamos sus preferencias.</p>
+        </form>
+      </div>
+      <div>
+        <p class="form__label">Así se vería su próximo boletín</p>
+        <div class="mail" data-bol-vista aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="beneficios" aria-labelledby="ben-titulo">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Beneficios</p>
+        <h2 id="ben-titulo">Convenios y servicios para su empresa</h2>
+      </div>
+      <div class="cards cards--3" data-beneficios></div>
+    </div>
+  </section>
+
+  <section class="section section--warm" id="util" aria-labelledby="util-titulo">
+    <div class="container grid grid--2 grid--top">
+      <div>
+        <p class="eyebrow">Agenda</p>
+        <h2 id="util-titulo">Próximos encuentros</h2>
+        <ul class="agenda" data-agenda></ul>
+      </div>
+      <div>
+        <p class="eyebrow">Documentos</p>
+        <h2>Información útil</h2>
+        <ul class="doc-list" data-documentos></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="section" data-sin-sesion hidden>
+  <div class="container container--narrow">
+    <h2>Esta zona es solo para socios</h2>
+    <p class="mt-3">Para ver su portal, ingrese primero con su empresa afiliada.</p>
+    <p class="mt-5"><a class="button" href="socios.html">Ir al acceso de socios</a></p>
+  </div>
+</section>
+
+    </main>
+    <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <img class="site-footer__logo" src="assets/img/logo-engranaje-blanco.png" width="260" height="252" alt="" />
+        <p><strong>ASOOCCIDENTE</strong><br />Asociación de Industriales y Empresarios de la Sabana de Bogotá.</p>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Explorar</h2>
+        <ul class="site-footer__list">
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="como-impactamos.html">¿Cómo impactamos?</a></li>
+          <li><a href="nuestras-empresas.html">Nuestras empresas</a></li>
+          <li><a href="noticias.html">Noticias y comunicados</a></li>
+          <li><a href="marco-normativo.html">Leyes, decretos y políticas</a></li>
+          <li><a href="sistema-diseno.html">Sistema de diseño</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Contacto</h2>
+        <ul class="site-footer__list">
+          <li>Zona industrial de occidente, Sabana de Bogotá</li>
+          <li><a href="mailto:contacto@asooccidente.example">contacto@asooccidente.example</a></li>
+          <li>(601) 000 0000</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__title">Síganos</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://www.facebook.com/305574069492113" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/asooccidente/" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/asooccidente" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">
+      Propuesta de rediseño con contenido de relleno. © ASOOCCIDENTE. Mapa: © colaboradores de OpenStreetMap y MapLibre.
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>
